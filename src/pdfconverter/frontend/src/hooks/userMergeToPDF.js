@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 
-const API_URL = "http://localhost:8000/api/merge";
+const API_URL = "/api/merge";
 
 export default function useMergeToPdf() {
   const inputRef = useRef(null);

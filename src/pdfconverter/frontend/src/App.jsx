@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import Card from './components/Card.jsx'
 import Doc2pdf from './pages/Doc2pdf.jsx'
 import Img2pdf from './pages/Img2pdf.jsx'
+import MergePDFs from './pages/MergePDFs.jsx'
 
 function App() {
   return (
@@ -23,6 +24,12 @@ function App() {
               fileDescription="Convert JPG, PNG, and other image files to PDF."
               to="/img2pdf"
             />
+            <Card
+              fileImg="/pdf-merge.svg"
+              fileName="Merge PDFs"
+              fileDescription="Combine multiple PDF files into one document."
+              to="/merge-pdfs"
+            />
           </main>
         }
       />
@@ -41,6 +48,15 @@ function App() {
           <Img2pdf
             title="Image to PDF"
             description="Convert JPG, PNG, and other image files to PDF."
+          />
+        }
+      />
+      <Route
+        path="/merge-pdfs"
+        element={
+          <MergePDFs
+            title="Merge PDFs"
+            description="Combine multiple PDF files into one document."
           />
         }
       />

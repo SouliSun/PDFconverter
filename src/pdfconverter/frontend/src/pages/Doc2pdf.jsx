@@ -5,7 +5,7 @@ export default function Word2pdf({ title, description }) {
     <MergeToPdf
       title={title}
       description={description}
-      accept=".docx ,.doc, .ppt, .pptx, .txt"
+      accept=".docx ,.doc, .ppt, .pptx"
     />
   );
 }

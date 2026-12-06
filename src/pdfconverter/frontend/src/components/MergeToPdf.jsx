@@ -1,11 +1,11 @@
 import { useEffect, useRef } from "react";
 import useMergetoPdf from "../hooks/userMergeToPDF";
 
-const IMAGE_EXTS = ["jpg", "jpeg", "png"];
+const IMAGE_EXTS = new Set(["jpg", "jpeg", "png", "bmp", "tiff", "gif"]);
 
 function FileCard({ file, onRemove }) {
   const ext = file.name.split(".").pop().toLowerCase();
-  const isImage = IMAGE_EXTS.includes(ext);
+  const isImage = file.type.startsWith("image/") || IMAGE_EXTS.has(ext);
   const previewRef = useRef(null);
 
   useEffect(() => {
@@ -38,12 +38,12 @@ function FileCard({ file, onRemove }) {
 }
 
 export default function MergeToPdf({
-  title = "Word to PDF",
-  description = "Convert your files to PDF",
-  accept = ".docx,.txt",
+  title,
+  description,
+  accept,
 }) {
   const { inputRef, files, loading, error,
-          openFilePicker, addFiles, removeFile, sortFiles, merge } = useMergetoPdf();
+          openFilePicker, addFiles, removeFile, merge } = useMergetoPdf();
 
   const hiddenInput = (
     <input type="file" ref={inputRef} multiple accept={accept}
