@@ -1,0 +1,20 @@
+[project]
+name = "pdfconverter"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "SouliSun", email = "baqarnichesoufiane01@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.2",
+    "img2pdf>=0.6.3",
+]
+
+[project.scripts]
+pdfconverter = "pdfconverter:main"
+
+[build-system]
+requires = ["uv_build>=0.12.19,<0.13.0"]
+build-backend = "uv_build"
