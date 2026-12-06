@@ -9,7 +9,7 @@ app.include_router(routes.router, prefix="/api")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],  # your React dev URL
+    allow_origins=["http://localhost:5173"],  
     allow_methods=["*"],
     allow_headers=["*"],
 )

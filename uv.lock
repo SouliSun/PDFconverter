@@ -205,6 +205,19 @@ wheels = [
 ]
 
 [[package]]
+name = "dxpdf"
+version = "0.8.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/da/78/79a37a123f3d642ce441adc88ccadea22d32b3a82cf4dc58aca7d6f5dea2/dxpdf-0.8.1.tar.gz", hash = "sha256:2fffb75d638f6cde67c2dae597207b9b362f5c9760e2bfa76d1a90e6c59cf621", size = 1780690, upload-time = "2026-09-14T10:07:41.587Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/dd/28/5fe9bb2508eb83e5ae40bc8107e0d0db489904209285fdd5e1089deef7c6/dxpdf-0.8.1-cp38-abi3-macosx_10_12_x86_64.whl", hash = "sha256:cdae9fbd46fbd2cc7a0f599d0cfa1d55016670dcce501e94d8a9e21d51a6238f", size = 12447080, upload-time = "2026-09-14T10:07:30.103Z" },
+    { url = "https://files.pythonhosted.org/packages/63/bc/577e593664c2a9bdcb3a31a6ff4c7bc952ba953443d981e7c689d253d7cf/dxpdf-0.8.1-cp38-abi3-macosx_11_0_arm64.whl", hash = "sha256:28315f7c701286d145af9c0cbc7f8540bd662a7ae029add634a879016f9d50af", size = 12218965, upload-time = "2026-09-14T10:07:32.452Z" },
+    { url = "https://files.pythonhosted.org/packages/be/5d/234abf3fca63b2f55838f66e7092ce37dddb9ad8434e3c30ad6c5339ebab/dxpdf-0.8.1-cp38-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:2e248ac4da0fa3e02af266c710fea9595d961a7bbd480ba47c12911c70c867f7", size = 14038990, upload-time = "2026-09-14T10:07:34.753Z" },
+    { url = "https://files.pythonhosted.org/packages/32/39/2bd74bbf30f507f5a0e50fedd712c73470450dd7aedb82fe3aa17b103bd3/dxpdf-0.8.1-cp38-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:2ec9d87c8d4f79ab3b081a5b308d1b8e23f7fd5a610d8003d3afb106d00123e5", size = 14026158, upload-time = "2026-09-14T10:07:37.239Z" },
+    { url = "https://files.pythonhosted.org/packages/f8/df/efe1f4fcbdbea96e070f36c84fd912288b9565b89f9d06776a30fef9c962/dxpdf-0.8.1-cp38-abi3-win_amd64.whl", hash = "sha256:3477b6cf531c48c80b4e8f15603211798fe25a29bbae08b5df128d90f648d00d", size = 12139791, upload-time = "2026-09-14T10:07:39.67Z" },
+]
+
+[[package]]
 name = "fastapi"
 version = "0.165.2"
 source = { registry = "https://pypi.org/simple" }
@@ -414,9 +427,11 @@ name = "pdfconverter"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "dxpdf" },
     { name = "fastapi" },
     { name = "img2pdf" },
     { name = "mammoth" },
+    { name = "pypdf" },
     { name = "python-multipart" },
     { name = "reportlab" },
     { name = "uvicorn" },
@@ -425,9 +440,11 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "dxpdf", specifier = ">=0.8.1" },
     { name = "fastapi", specifier = ">=0.165.2" },
     { name = "img2pdf", specifier = ">=0.6.3" },
     { name = "mammoth", specifier = ">=1.13.1" },
+    { name = "pypdf", specifier = ">=7.0.0" },
     { name = "python-multipart", specifier = ">=0.0.34" },
     { name = "reportlab", specifier = ">=5.1.3" },
     { name = "uvicorn", specifier = ">=0.55.0" },

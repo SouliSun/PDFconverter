@@ -1,25 +1,11 @@
-import {useConvertToPdf} from "../hooks/userconvertToPdf";
+import MergeToPdf from "../components/MergeToPdf";
 
-export default function Doc2pdf({ title, description }) {
-  const { inputRef, loading, error, openFilePicker, handleFileChange } = useConvertToPdf();
-    return (
-    <div className="converter-page">
-      <h1>{title}</h1>
-      <p>{description}</p>
-
-      <input
-        type="file"
-        ref={inputRef}
-        accept=".doc,.docx,.xls,.xlsx,.ppt,.pptx"
-        onChange={handleFileChange}
-        style={{ display: "none" }}
-      />
-
-      <button onClick={openFilePicker} disabled={loading}>
-        {loading ? "Converting..." : "Select Files"}
-      </button>
-
-      {error && <p style={{ color: "red" }}>{error}</p>}
-    </div>
+export default function Word2pdf({ title, description }) {
+  return (
+    <MergeToPdf
+      title={title}
+      description={description}
+      accept=".docx ,.doc, .ppt, .pptx, .txt"
+    />
   );
 }
