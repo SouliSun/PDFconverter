@@ -10,12 +10,12 @@ Only run the app locally when handling private files. If you use a copy hosted b
 
 ## Run the portable Windows app
 
-1. Extract the entire `PDFConverter` folder from the provided ZIP.
+1. Copy the complete `PDFConverter` folder to your computer.
 2. Run `PDFConverter.exe`.
 3. Use the webpage that opens in your browser at `http://127.0.0.1:8000`.
 4. Keep the console window open while using the app. Close it to stop the server.
 
-Share or move the whole folder, not only the `.exe`.
+Keep the `.exe` and all files in its folder together.
 
 ## Build the portable app from source
 
@@ -30,4 +30,4 @@ Set-Location '..\..\..'
 uv run pyinstaller --noconfirm --clean --onedir --name PDFConverter --paths src --add-data "src\pdfconverter\frontend\dist;pdfconverter\frontend\dist" --collect-all dxpdf src\pdfconverter\launcher.py
 ```
 
-The portable folder is created at `dist\PDFConverter`. Test it by running `dist\PDFConverter\PDFConverter.exe`, then distribute the entire folder or ZIP it.
+The portable folder is created at `dist\PDFConverter`. Test it by running `dist\PDFConverter\PDFConverter.exe`, then distribute the complete folder.
