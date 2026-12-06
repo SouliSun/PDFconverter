@@ -71,6 +71,7 @@ def unique(path: path) -> path:
 def main():
     p  = argparse.ArgumentParser(description="Convert images and office documents to PDF.")
     p.add_argument("files", nargs="+", type=path ,help="Input files to convert.")
+    p.add_argument("--outdir", type=path, default=path("outputs"), help="Output directory for converted PDF files (default: outputs).")
 
     args = p.parse_args()
 
@@ -87,7 +88,7 @@ def main():
                 continue
 
             else:
-                out = unique((args.outdir or file.parent)) / f"{file.stem}.pdf"
+                out = unique(args.outdir / f"{file.stem}.pdf")
 
             try:
                 convert_to_pdf(file, out)
