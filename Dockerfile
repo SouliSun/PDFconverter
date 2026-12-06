@@ -16,7 +16,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 RUN apt-get update \
-    && apt-get install --no-install-recommends -y libstdc++6 \
+    && apt-get install --no-install-recommends -y \
+        libstdc++6 \
+        libexpat1 \
+        fontconfig \
+        fonts-dejavu-core \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=ghcr.io/astral-sh/uv:0.12.19 /uv /uvx /bin/
