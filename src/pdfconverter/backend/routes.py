@@ -2,7 +2,7 @@ from fastapi import APIRouter, BackgroundTasks, File, UploadFile, HTTPException
 from pathlib import Path
 import tempfile
 import shutil
-from .main import convert_to_pdf, IMAGE_EXTS, OFFICE_EXTS, MAX_UPLOAD_BYTES
+from .convert2pdf import convert_to_pdf, IMAGE_EXTS, OFFICE_EXTS, MAX_UPLOAD_BYTES
 import subprocess
 from fastapi.responses import FileResponse
 

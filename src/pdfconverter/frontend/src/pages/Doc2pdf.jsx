@@ -1,9 +1,25 @@
+import {useConvertToPdf} from "../hooks/userconvertToPdf";
+
 export default function Doc2pdf({ title, description }) {
-  return (
+  const { inputRef, loading, error, openFilePicker, handleFileChange } = useConvertToPdf();
+    return (
     <div className="converter-page">
       <h1>{title}</h1>
       <p>{description}</p>
-      <button>Select Files</button>
+
+      <input
+        type="file"
+        ref={inputRef}
+        accept=".doc,.docx,.xls,.xlsx,.ppt,.pptx"
+        onChange={handleFileChange}
+        style={{ display: "none" }}
+      />
+
+      <button onClick={openFilePicker} disabled={loading}>
+        {loading ? "Converting..." : "Select Files"}
+      </button>
+
+      {error && <p style={{ color: "red" }}>{error}</p>}
     </div>
-  )
+  );
 }
