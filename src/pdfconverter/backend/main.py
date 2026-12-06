@@ -5,58 +5,67 @@ import subprocess
 import argparse
 import sys
 
-def image_to_pdf(image_path: path, out: path) -> None:
+IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".tiff", ".gif"}
+OFFICE_EXTS = {".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx"}
+MAX_UPLOAD_BYTES = 25 * 1024 * 1024  # 25 MB
 
+def image_to_pdf(image_path: path, out: path) -> None:
     try:
         import img2pdf
-        with open(out, "wb") as f:
-            f.write(img2pdf.convert(image_path))
     except ImportError:
-        raise ImportError("img2pdf module is not installed. Please install it using 'pip install img2pdf'")
+        raise RuntimeError("img2pdf is not installed. Run: pip install img2pdf")
+    with open(out, "wb") as f:
+        f.write(img2pdf.convert(str(image_path)))
 
-    except Exception as e:
-        raise RuntimeError(f"An error occurred while converting the image to PDF: {e}")
 
 def find_office() -> str | None:
+
     for name in ("soffice", "libreoffice"):
-        path = shutil.which(name)
-        if path:
-            return path
-    for path in (
+        found = shutil.which(name)
+        if found:
+            return found
+    for candidate in (
         "/Applications/LibreOffice.app/Contents/MacOS/soffice",
         r"C:\Program Files\LibreOffice\program\soffice.exe",
         r"C:\Program Files (x86)\LibreOffice\program\soffice.exe",
     ):
-        if path.exists():
-            return str(path)
+        if path(candidate).exists():
+            return candidate
     return None
+
 
 def office_to_pdf(office_path: path, out: path) -> None:
     soffice = find_office()
     if not soffice:
-        raise RuntimeError("LibreOffice is not installed or not found in the system PATH.")
+        raise RuntimeError("LibreOffice is not installed or not found in PATH.")
 
-    with tempfile.TemporaryDirectory() as tmpdir:
+    with tempfile.TemporaryDirectory() as tmpdir, tempfile.TemporaryDirectory() as profile:
         result = subprocess.run(
-            [soffice, "--headless", "--convert-to", "pdf", "--outdir", tmpdir, str(office_path)],
-            capture_output=True, text=True, timeout=180
+            [
+                soffice,
+                f"-env:UserInstallation={path(profile).as_uri()}",
+                "--headless",
+                "--convert-to", "pdf",
+                "--outdir", tmpdir,
+                str(office_path),
+            ],
+            capture_output=True, text=True, timeout=180,
         )
         produced = path(tmpdir) / (office_path.stem + ".pdf")
         if not produced.exists():
-            raise RuntimeError(f"Failed to convert {office_path} to PDF. Output: {result.stdout}, Error: {result.stderr}")
+            raise RuntimeError(f"LibreOffice failed: {result.stdout} {result.stderr}")
         shutil.move(str(produced), str(out))
 
 def convert_to_pdf(input_path: path, output_path: path) -> None:
     ext = input_path.suffix.lower()
-
-    if ext in {".jpg", ".jpeg", ".png", ".bmp", ".tiff", ".gif"}:
+    if ext in IMAGE_EXTS:
         image_to_pdf(input_path, output_path)
-    elif ext in {".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx"}:
+    elif ext in OFFICE_EXTS:
         office_to_pdf(input_path, output_path)
     elif ext == ".pdf":
-        shutil.copy(input_path, output_path)   
+        shutil.copy(input_path, output_path)
     else:
-        raise ValueError(f"Unsupported file type: {ext}. Supported types are images (.jpg, .jpeg, .png, .bmp, .tiff, .gif), office documents (.doc, .docx, .xls, .xlsx, .ppt, .pptx), and PDF files (.pdf).")
+        raise ValueError(f"Unsupported file type: {ext}")
 
 def unique(path: path) -> path:
     if not path.exists():
